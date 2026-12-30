@@ -1,0 +1,4 @@
+portfolio_type,expected_return_pct,volatility_pct,sharpe_ratio,wt_148567_Mirae_Asset_Larg,wt_100033_HDFC_Mid-Cap_Opp,wt_120843_Kotak_Flexicap_F,wt_119598_SBI_Small_Cap_Fu,wt_100025_HDFC_Short_Term_
+Max_Sharpe,27.61,8.57,2.4636,36.41,19.4,29.83,14.36,0.0
+Min_Variance,8.42,3.52,0.5445,6.08,3.32,5.24,3.02,82.35
+Equal_Weight,23.22,7.5,2.2295,20.0,20.0,20.0,20.0,20.0
