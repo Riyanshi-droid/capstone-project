@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime
+import logging
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import os
@@ -12,6 +13,7 @@ import pandas as pd
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROC_DIR = PROJECT_ROOT / "data" / "processed"
 REPORTS_DIR = PROJECT_ROOT / "reports"
+logger = logging.getLogger("email_report_generator")
 
 
 def build_weekly_html(proc_dir: Path = PROC_DIR) -> str:
@@ -102,7 +104,7 @@ def send_email_if_configured(html_body: str, subject: str) -> bool:
     port = int(os.environ.get("SMTP_PORT", "587"))
 
     if not all([host, user, password, recipient]):
-        print("SMTP environment variables not configured; skipping email dispatch (HTML file saved).")
+        logger.info("SMTP environment variables not configured; skipping email dispatch (HTML file saved).")
         return False
 
     msg = MIMEMultipart("alternative")
@@ -115,7 +117,7 @@ def send_email_if_configured(html_body: str, subject: str) -> bool:
         server.starttls()
         server.login(user, password)
         server.sendmail(user, [recipient], msg.as_string())
-    print(f"Weekly HTML report emailed to {recipient}.")
+    logger.info("Weekly HTML report emailed to %s.", recipient)
     return True
 
 
@@ -128,7 +130,7 @@ def main() -> None:
     html_body = build_weekly_html()
     out_file = REPORTS_DIR / "weekly_performance_summary.html"
     out_file.write_text(html_body, encoding="utf-8")
-    print(f"Generated HTML report: {out_file} ({len(html_body)} bytes)")
+    logger.info("Generated HTML report: %s (%d bytes)", out_file, len(html_body))
 
     if args.send:
         send_email_if_configured(html_body, "Bluestock Weekly Mutual Fund Performance Summary")
